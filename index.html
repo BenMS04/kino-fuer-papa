@@ -29,6 +29,18 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
   gap:clamp(12px,4vh,34px);padding:calc(var(--sat) + 16px) 16px calc(var(--sab) + 16px);text-align:center;
   background:radial-gradient(120% 80% at 50% 40%,#1b2764 0%,#0c1338 46%,#060918 100%);transition:opacity .7s ease .4s}
 #start.torn{opacity:0;pointer-events:none}
+#gate{position:absolute;left:0;top:0;width:100%;height:100%;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vh,26px);
+  padding:calc(var(--sat) + 16px) 20px calc(var(--sab) + 16px);text-align:center;background:radial-gradient(120% 80% at 50% 40%,#1b2764 0%,#0c1338 46%,#060918 100%);transition:opacity .6s ease}
+#gate.open{opacity:0;pointer-events:none}
+#gate[hidden]{display:none}
+#gform{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(84vw,300px);margin-top:6px}
+#gform label{font:700 11px/1.2 var(--disp);letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--gold)}
+#gpw{width:100%;height:50px;border-radius:10px;border:1px solid rgba(232,195,106,.6);background:rgba(6,9,24,.55);color:var(--cream);font:500 20px/1 var(--serif);letter-spacing:.06em;text-align:center;padding:0 12px;outline:none;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+#gpw:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,195,106,.22)}
+#gbtn{width:100%;height:48px;border-radius:24px;font:700 14px/1 var(--disp);letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:#1b1204;background:linear-gradient(180deg,#f6dc93,#d8ab48);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#gbtn[disabled]{opacity:.6}
+#ghint{margin:2px 0 0;font:italic 500 15px/1.3 var(--serif);color:var(--cream);opacity:.75}
+#gmsg{margin:0;min-height:2.7em;font:italic 500 15px/1.35 var(--serif);color:#ffb9a6}
 #start[hidden]{display:none}
 .pre{margin:0;font:700 clamp(11px,3.3vw,14px)/1.2 var(--disp);letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:var(--gold);opacity:.9}
 .who{margin:-4px 0 0;font:italic 700 clamp(32px,11.5vw,60px)/1.05 var(--serif);color:var(--cream);text-shadow:0 0 28px rgba(232,195,106,.35)}
@@ -60,7 +72,7 @@ body.playing #mute{opacity:1;pointer-events:auto}
 #mute .off{display:none}
 #mute[aria-pressed="true"] .off{display:block}
 #mute[aria-pressed="true"] .on{display:none}
-#again{position:absolute;z-index:4;left:50%;bottom:calc(var(--sab) + max(22px,4vh));transform:translate(-50%,10px);height:46px;padding:0 26px;border-radius:23px;white-space:nowrap;
+#again{position:absolute;z-index:4;left:50%;bottom:calc(var(--sab) + max(34px,5vh));transform:translate(-50%,10px);height:46px;padding:0 26px;border-radius:23px;white-space:nowrap;
   font:700 14px/1 var(--disp);letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:#1b1204;
   background:linear-gradient(180deg,#f6dc93,#d8ab48);box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 26px rgba(232,195,106,.25);
   opacity:0;pointer-events:none;transition:opacity .9s ease,transform .9s ease}
@@ -74,6 +86,17 @@ body.ended #again{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 <canvas id="c" aria-hidden="true"></canvas>
 <div id="probe"></div>
 
+<div id="gate">
+  <p class="pre">Für Papa</p>
+  <p class="who">Kinogutschein</p>
+  <form id="gform" autocomplete="off" novalidate>
+    <label for="gpw">Passwort</label>
+    <input id="gpw" name="kinocode" type="text" inputmode="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-describedby="ghint gmsg">
+    <button id="gbtn" type="submit">Öffnen</button>
+    <p id="ghint">steht auf deinem Gutschein</p>
+    <p id="gmsg" role="status" aria-live="polite"></p>
+  </form>
+</div>
 <div id="start">
   <p class="pre">Für Papa</p>
   <p class="who">Kinogutschein</p>
@@ -98,7 +121,7 @@ body.ended #again{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
   </svg>
 </button>
 <button id="again" type="button">Nochmal ansehen</button>
-<p id="credit">Musik: „Inspired“, Kevin MacLeod (incompetech.com), CC BY 4.0</p>
+<p id="credit">Musik: „Inspired“, Kevin MacLeod (incompetech.com), CC BY 4.0<br>Sternenmarsch: luis_humanoide (Pixabay)</p>
 
 <script>
 (function(){
@@ -1301,7 +1324,7 @@ function marquee(T){
   /* subline */
   g.textAlign='center';g.textBaseline='middle';
   var sub=smooth(3.7,4.5,t)*(1-smooth(T_CLOSE-T_MARQ-0.5,T_CLOSE-T_MARQ,t));
-  var areaTop=top+mh+S*0.075,areaBot=H-safeB-Math.max(22,H*0.04)-46-S*0.035,avail=Math.max(40,areaBot-areaTop);
+  var areaTop=top+mh+S*0.075,areaBot=H-safeB-Math.max(34,H*0.05)-46-S*0.035,avail=Math.max(40,areaBot-areaTop);
   if(sub>0){g.globalAlpha=sub;g.fillStyle='#f4e6c4';var ss=fitFont('italic 500',SERIF,Math.round(clamp(S*0.058,12,36)),'Ein Abend. Zwei Plätze.',W*0.84,0);
     var syy=Math.min(areaTop+S*0.12,areaTop+avail*0.4);g.fillText('Ein Abend. Zwei Plätze.',cx,syy);g.fillStyle='#e8c36a';g.fillText('Vater und Sohn.',cx,syy+ss*1.4);g.globalAlpha=1;}
   /* closing message */
@@ -1426,6 +1449,7 @@ function musInit(){try{MUS=new Audio();MUS.preload='auto';MUS.loop=false;MUS.add
 function musStart(){
   if(!MUS)return;
   try{
+    if(AC&&outG&&!ana){try{ana=AC.createAnalyser();ana.fftSize=2048;outG.connect(ana);}catch(e){}}
     if(AC&&!musGain){var src=AC.createMediaElementSource(MUS);musGain=AC.createGain();musGain.gain.value=0;src.connect(musGain);musGain.connect(outG);}
     if(!musGain){MUS.volume=0;MUS.muted=muted;}
     musLvl=-1;musOn=true;MUS.currentTime=0;var p=MUS.play();if(p&&p.catch)p.catch(function(){});
@@ -1437,8 +1461,75 @@ function musLevel(T){
   l*=1-0.3*smooth(T_OPEN,T_OPEN+0.8,T)*(1-smooth(T_OPENED-0.6,T_OPENED+0.6,T));
   l*=1-0.2*smooth(T_MARQ-0.2,T_MARQ+0.3,T)*(1-smooth(T_MARQ+1.6,T_MARQ+2.4,T));
   if(layDone&&(layOK(0)||layOK(1)||layOK(2)))l*=1-0.25*smooth(T_WEST-0.3,T_WEST+0.6,T)*(1-smooth(T_CIN-0.4,T_CIN+0.8,T));
-  return l*0.85;
+  return l*0.85*(1-trMix);
 }
+/* ---------- protected tracks: decrypted in the browser with the voucher password ---------- */
+var ENC={},TR=[],trMix=0,gateOK=false,ana=null;
+function encLoad(nm){return fetch('assets/'+nm+'.enc').then(function(r){if(!r.ok)throw new Error('load');return r.arrayBuffer();}).then(function(b){ENC[nm]=b;return b;});}
+function decrypt(buf,pw){
+  var u=new Uint8Array(buf),salt=u.slice(0,16),iv=u.slice(16,28),ct=u.slice(28),S=window.crypto.subtle;
+  return S.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey'])
+    .then(function(k){return S.deriveKey({name:'PBKDF2',salt:salt,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);})
+    .then(function(key){return S.decrypt({name:'AES-GCM',iv:iv},key,ct);});
+}
+function mkTrack(ab){
+  var o={el:new Audio(),gain:null,off:0,ok:false,dead:false,live:false,lvl:-1};o.el.preload='auto';o.el.loop=false;
+  o.el.src=URL.createObjectURL(new Blob([ab],{type:'audio/mpeg'}));
+  try{var C=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new C(1,2,44100);
+    oc.decodeAudioData(ab.slice(0),function(b){var d=b.getChannelData(0),n=Math.min(d.length,b.sampleRate*30),k;for(k=0;k<n;k+=4){if(d[k]>0.02||d[k]<-0.02)break;}o.off=Math.max(0,k/b.sampleRate-0.04);},function(){});}catch(e){}
+  return o;
+}
+function trStart(){
+  for(var i=0;i<TR.length;i++)(function(o){
+    o.ok=false;o.dead=false;o.live=false;o.lvl=-1;
+    try{
+      if(AC&&!o.gain){var src=AC.createMediaElementSource(o.el);o.gain=AC.createGain();o.gain.gain.value=0;src.connect(o.gain);o.gain.connect(outG);}
+      if(!o.gain){o.el.volume=0;o.el.muted=muted;}
+      var p=o.el.play();if(p&&p.then)p.then(function(){if(!o.live){o.el.pause();try{o.el.currentTime=o.off;}catch(e){}}},function(){});
+    }catch(e){}
+  })(TR[i]);
+}
+function trEnv(i,T){
+  if(i===0)return smooth(T_SPACE-0.25,T_SPACE+0.45,T)*(1-smooth(T_SPY-0.45,T_SPY+0.25,T));
+  return smooth(T_SPY-0.25,T_SPY+0.45,T)*(1-smooth(T_CIN+1.4,T_CIN+3,T));
+}
+function trTick(){
+  var mix=0;
+  for(var i=0;i<TR.length;i++){var o=TR[i],el=o.el,e=trEnv(i,TT),l=0;
+    try{
+      if(e>0.001){
+        if(!o.live){o.live=true;o.ok=false;try{el.currentTime=o.off;}catch(x){}var p=el.play();if(p&&p.catch)p.catch(function(){o.dead=true;});}
+        if(!o.dead&&!el.paused&&el.currentTime>o.off+0.06)o.ok=true;
+        if(o.ok&&(el.ended||(el.paused&&!hiddenNow))){o.ok=false;o.dead=true;}
+        if(o.ok&&!o.dead){l=e*(i?1:0.8);mix=Math.max(mix,e);}
+      }else if(o.live){o.live=false;o.ok=false;el.pause();}
+      if(Math.abs(l-o.lvl)>0.004){o.lvl=l;if(o.gain)o.gain.gain.setTargetAtTime(l,AC.currentTime,0.06);else el.volume=l;}
+    }catch(x){}
+  }
+  trMix=mix;
+}
+function trPause(hid){for(var i=0;i<TR.length;i++){var o=TR[i];if(!o.live)continue;try{if(hid)o.el.pause();else{var p=o.el.play();if(p&&p.catch)p.catch(function(){});}}catch(e){}}}
+function trStop(){for(var i=0;i<TR.length;i++){try{TR[i].el.pause();}catch(e){}TR[i].live=false;TR[i].ok=false;TR[i].dead=false;}trMix=0;}
+/* password gate: the password is right exactly when the decryption succeeds; it is not stored anywhere */
+function gateInit(){
+  var gate=document.getElementById('gate'),form=document.getElementById('gform'),inp=document.getElementById('gpw'),btn=document.getElementById('gbtn'),msg=document.getElementById('gmsg'),busy=false;
+  if(!gate||!form)return;
+  var loads=Promise.all([encLoad('space'),encLoad('mission')]);loads.catch(function(){});
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();if(busy)return;var pw=(inp.value||'').trim();
+    if(!pw){msg.textContent='Bitte gib das Passwort von deinem Gutschein ein.';return;}
+    if(!window.crypto||!window.crypto.subtle||!window.fetch){msg.textContent='Dieser Browser kann den Gutschein leider nicht öffnen. Bitte probiere einen aktuellen Browser.';return;}
+    busy=true;btn.disabled=true;btn.textContent='Einen Moment ...';msg.textContent='';
+    var stage='load';
+    (ENC.space&&ENC.mission?Promise.resolve():Promise.all([encLoad('space'),encLoad('mission')]))
+      .then(function(){stage='key';return Promise.all([decrypt(ENC.space,pw),decrypt(ENC.mission,pw)]);})
+      .then(function(r){TR=[mkTrack(r[0]),mkTrack(r[1])];ENC={};gateOK=true;inp.value='';inp.blur();gate.className='open';setTimeout(function(){gate.hidden=true;},700);})
+      .catch(function(){busy=false;btn.disabled=false;btn.textContent='Öffnen';
+        msg.textContent=stage==='load'?'Die Musik lädt gerade nicht. Bitte prüfe die Verbindung und versuche es noch einmal.':'Das passt noch nicht. Schau noch einmal auf deinen Gutschein, Groß- und Kleinschreibung zählt.';
+        try{inp.focus();inp.select();}catch(e){}});
+  });
+}
+
 function musTick(){
   if(!MUS||!musOn)return;
   try{
@@ -1460,36 +1551,38 @@ function setMode(){document.body.classList.toggle('playing',mode!=='start');docu
 function frame(now){
   requestAnimationFrame(frame);
   if(mode==='start'||hiddenNow){last=now;return;}
-  var dms=16.7;if(!frozen){var dt=(now-last)/1000;dms=dt*1000;last=now;if(dt>0.1)dt=0.1;if(dt<0)dt=0;TT+=dt;pump();musTick();}
+  var dms=16.7;if(!frozen){var dt=(now-last)/1000;dms=dt*1000;last=now;if(dt>0.1)dt=0.1;if(dt<0)dt=0;TT+=dt;pump();trTick();musTick();}
   render();
   if(glOK&&!frozen&&TT>T_WEST+0.4&&TT<T_CIN+3){glAvg=glAvg*0.9+Math.min(dms,60)*0.1;if(now-glAdj>450){var px=PIC.w*PIC.h*DPR*DPR*glScale*glScale;if(glAvg>21&&px>7e4){glCeil=glScale*0.97;glScale*=0.84;glAvg=17;}else if(glAvg<17.6&&glScale<glCeil){glScale=Math.min(glCeil,glScale*1.07);}glAdj=now;}}
   if(TT>=T_BTN&&!document.body.classList.contains('ended'))setMode();
 }
 function begin(withAudio){
   vidPause(-1);for(var k=0;k<VID.length;k++){try{if(VID[k].ok)VID[k].el.currentTime=0;}catch(e){}}
-  retime();TT=-0.75;ei=0;frozen=false;mode='play';last=performance.now();
+  trStop();retime();TT=-0.75;ei=0;frozen=false;mode='play';last=performance.now();
   audioRun=!!(withAudio&&AC);if(audioRun){newBus();}
   document.body.classList.remove('ended');setMode();
 }
 elTicket.addEventListener('click',function(){
-  if(mode!=='start'||!ready)return;
+  if(mode!=='start'||!ready||!gateOK)return;
   initAudio();if(AC){try{if(AC.state!=='running')AC.resume();}catch(e){}}
-  begin(true);tearSound();musStart();vidUnlock();
+  begin(true);tearSound();musStart();trStart();vidUnlock();
   try{if(navigator.vibrate)navigator.vibrate(18);}catch(e){}
   elStart.classList.add('torn');setTimeout(function(){elStart.hidden=true;},1300);
 });
 elAgain.addEventListener('click',function(){
   initAudio();if(AC){try{if(AC.state!=='running')AC.resume();}catch(e){}}
-  begin(true);TT=-0.35;musStart();vidUnlock();
+  begin(true);TT=-0.35;musStart();trStart();vidUnlock();
 });
 elMute.addEventListener('click',function(){
   muted=!muted;elMute.setAttribute('aria-pressed',muted?'true':'false');elMute.setAttribute('aria-label',muted?'Ton einschalten':'Ton stummschalten');
   if(MUS&&!musGain)MUS.muted=muted;
+  for(var mi=0;mi<TR.length;mi++)if(!TR[mi].gain)TR[mi].el.muted=muted;
   if(AC&&outG){try{outG.gain.setTargetAtTime(muted?0:1,AC.currentTime,0.03);if(!muted&&AC.state!=='running'&&!hiddenNow)AC.resume();}catch(e){}}
 });
 document.addEventListener('visibilitychange',function(){
   hiddenNow=document.hidden;
   if(AC){try{if(hiddenNow)AC.suspend();else if(mode!=='start')AC.resume();}catch(e){}}
+  trPause(hiddenNow);
   try{if(hiddenNow){vidPause(-1);if(MUS&&musOn)MUS.pause();}else if(MUS&&musOn&&mode!=='start'){var mp=MUS.play();if(mp&&mp.catch)mp.catch(function(){});}}catch(e){}
   last=performance.now();
 });
@@ -1501,11 +1594,12 @@ var elHint=document.querySelector('.hint');
 function setReady(){if(ready)return;ready=true;if(elHint)elHint.textContent='Karte antippen und abreißen';elStart.classList.add('ready');}
 if(elHint)elHint.textContent='Der Film wird eingelegt ...';
 setTimeout(setReady,9000);
-buildOnce();EV=buildScore();initGL();musInit();vidInit();resize();
+buildOnce();EV=buildScore();initGL();musInit();vidInit();gateInit();resize();
 loadLayers(function(){retime();loadSet(orient(),setLoaded);render();});
 (function(){
   var q;try{q=new URLSearchParams(location.search);}catch(e){return;}
   if(!q.has('t'))return;var tv=parseFloat(q.get('t'));if(!isFinite(tv))return;
+  var gt=document.getElementById('gate');if(gt)gt.hidden=true;
   elStart.hidden=true;mode='play';TT=tv;frozen=!q.has('play');audioRun=false;last=performance.now();setMode();render();
 })();
 requestAnimationFrame(frame);
